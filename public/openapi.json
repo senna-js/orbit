@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Deck API · mandiri",
-    "version": "0.3.0",
+    "version": "0.3.2",
     "description": "Kontrak implementasi lokal. Contoh memakai ID sementara. Sesuaikan dengan objek dari instans Anda. Gunakan hanya pada server sendiri. Lihat README untuk keterbatasan dan layanan eksternal."
   },
   "servers": [
@@ -375,7 +375,35 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "turnstile_site_key": "",
+                  "turnstile_active": false,
+                  "password_reset": true
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "turnstile_site_key",
+                    "turnstile_active",
+                    "password_reset"
+                  ],
+                  "properties": {
+                    "turnstile_site_key": {
+                      "type": "string"
+                    },
+                    "turnstile_active": {
+                      "type": "boolean"
+                    },
+                    "password_reset": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -409,7 +437,13 @@
               },
               "schema": {
                 "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "properties": {
+                  "turnstile_token": {
+                    "type": "string",
+                    "description": "Wajib jika Turnstile aktif."
+                  }
+                }
               }
             }
           }
@@ -441,7 +475,13 @@
               },
               "schema": {
                 "type": "object",
-                "additionalProperties": true
+                "additionalProperties": true,
+                "properties": {
+                  "turnstile_token": {
+                    "type": "string",
+                    "description": "Wajib jika Turnstile aktif."
+                  }
+                }
               }
             }
           }
@@ -587,6 +627,27 @@
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
+          },
+          "401": {
+            "description": "Tanpa sesi",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "belum_masuk"
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ],
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         "x-dashboard": true
@@ -788,7 +849,40 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Berhasil",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "app": "Deck API",
+                  "version": "0.3.2",
+                  "db": "postgresql"
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "ok",
+                    "app",
+                    "version",
+                    "db"
+                  ],
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "app": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "db": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."

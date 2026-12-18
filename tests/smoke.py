@@ -5,7 +5,7 @@ from websockets.sync.client import connect
 
 base = "http://127.0.0.1:8765"
 with tempfile.TemporaryDirectory() as d:
-    env = dict(os.environ, DATABASE_URL=os.getenv("DECK_TEST_DATABASE_URL", ""), DATA_DIR=d, PUBLIC_ORIGIN=base, ALLOW_REGISTER="1")
+    env = dict(os.environ, TURNSTILE_SITE_KEY="", TURNSTILE_SECRET_KEY="", DATABASE_URL=os.getenv("DECK_TEST_DATABASE_URL", ""), DATA_DIR=d, PUBLIC_ORIGIN=base, ALLOW_REGISTER="1")
     cmd = [
         "python",
         "-m",

@@ -21,8 +21,6 @@ from starlette.responses import FileResponse
 import os, json, sqlite3
 
 PUBLIC = {
-    "GET auth/config",
-    "GET health",
     "POST register",
     "POST login",
     "POST invites/join",
@@ -37,12 +35,6 @@ BADGES = [
 def session(c):
     a = c.action
     b = c.b
-    if a == "GET health":
-        return dict(ok=True, service="Deck API")
-    if a == "GET auth/config":
-        return dict(
-            turnstile_active=False, registration_open=os.getenv("ALLOW_REGISTER") == "1"
-        )
     if a == "POST register":
         require(os.getenv("ALLOW_REGISTER") == "1", "registrasi_ditutup")
         return c.login(c.create_user(b))

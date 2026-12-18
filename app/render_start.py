@@ -37,7 +37,8 @@ def launch():
         os.setuid(account.pw_uid)
     if os.geteuid() != account.pw_uid or not os.access(root, os.W_OK):
         raise SystemExit("Folder data belum dapat ditulis oleh pengguna deck.")
-    os.environ.update(DATA_DIR=str(root), PUBLIC_ORIGIN=origin)
+    # setuid does not change HOME. libpq checks ~/.postgresql before TLS.
+    os.environ.update(HOME=str(root), DATA_DIR=str(root), PUBLIC_ORIGIN=origin)
     from .core import setup, Context, transaction
     setup()
     password = os.environ.pop("DECK_ADMIN_PASSWORD", "")

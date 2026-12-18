@@ -26,6 +26,7 @@ from .core import (
 from .account import session, profile, overview, agents, system, PUBLIC
 from .wallet import wallet
 from .partial import apply_range
+from .public_api import health, auth_config, validate_challenge
 from .chat import chat
 from .work import work, tick
 
@@ -65,7 +66,7 @@ def dispatch(row, params, q, token, raw, mime, online):
     with transaction() as db:
         uid = None if a in PUBLIC else resolve(db, token)
         if not uid and a not in PUBLIC:
-            fail("sesi_tidak_valid", 401)
+            fail("belum_masuk" if a == "GET bootstrap" and not token else "sesi_tidak_valid", 401)
         c = Context(db, uid or 0)
         c.action = a
         c.path = path
@@ -274,8 +275,11 @@ def endpoint(row):
                 and not req.headers.get("authorization", "").startswith("Bearer ")
             ):
                 fail("origin_diperlukan", 403)
-            if a == "GET health":
-                return JSONResponse(dict(ok=True, service="Deck API"), headers={"Cache-Control": "no-store"})
+            if a in ("GET health", "GET auth/config"):
+                data = health() if a == "GET health" else auth_config()
+                return JSONResponse(data, headers={"Cache-Control": "no-store"})
+            if a == "GET bootstrap" and not auth(req):
+                fail("belum_masuk", 401)
             ip = req.client.host if req.client else "-"
             if a == "POST M/transcribe":
                 throttle(("transcription", ip), 30)
@@ -289,6 +293,8 @@ def endpoint(row):
                     fail("berkas_terlalu_besar", 413)
                 body.extend(part)
             mime = req.headers.get("content-type", "").lower().split(";")[0]
+            if a in ("POST login", "POST register"):
+                await validate_challenge(body, mime)
             resp, events = await run_in_threadpool(
                 dispatch,
                 row,

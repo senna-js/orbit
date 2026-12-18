@@ -4,7 +4,7 @@ os.environ.pop("WHISPER_MODEL_PATH", None)
 os.environ["DATABASE_URL"] = os.environ.get("DECK_TEST_DATABASE_URL", "")
 tmp = tempfile.TemporaryDirectory()
 os.environ.update(
-    DATA_DIR=tmp.name,
+    DATA_DIR=tmp.name, TURNSTILE_SITE_KEY="", TURNSTILE_SECRET_KEY="",
     ALLOW_REGISTER="1", SKILLS_GITHUB="0", SKILLS_JSON="[]",
     PUBLIC_ORIGIN="http://testserver",
     PAYMENT_METHODS="manual",
@@ -479,3 +479,43 @@ class TestAPI(unittest.TestCase):
                 api.side_effect = httpx.ConnectError("offline")
                 self.assertEqual(client.get("/api/skills?q=data", headers=owner).json()["source"], "local_fallback")
             github_skills.cache_clear()
+
+    def test_public_contract(self):
+        from unittest.mock import patch, AsyncMock
+        from app.core import POSTGRES
+        import httpx
+        with TestClient(app) as client:
+            health = client.get("/api/health")
+            self.assertEqual(health.status_code, 200)
+            self.assertEqual({k:type(v) for k,v in health.json().items()},
+                             dict(ok=bool, app=str, version=str, db=str))
+            self.assertTrue(health.json()["ok"])
+            self.assertEqual(health.json()["db"], "postgresql" if POSTGRES else "sqlite")
+            config = client.get("/api/auth/config")
+            self.assertEqual(config.status_code, 200)
+            self.assertEqual(config.json(), dict(turnstile_active=False, turnstile_site_key="", password_reset=True))
+            boot = client.get("/api/bootstrap")
+            self.assertEqual((boot.status_code, boot.json()), (401, {"error":"belum_masuk"}))
+            invalid = client.get("/api/bootstrap", headers={"Authorization":"Bearer not-a-session"})
+            self.assertEqual(invalid.status_code, 401)
+            self.assertEqual(invalid.json()["error"], "sesi_tidak_valid")
+            with patch.dict(os.environ, TURNSTILE_SITE_KEY="testing-public"):
+                self.assertEqual(client.get("/api/auth/config").status_code, 503)
+                self.assertEqual(client.post("/api/login",json={}).status_code, 503)
+            with patch.dict(os.environ, TURNSTILE_SITE_KEY="testing-public", TURNSTILE_SECRET_KEY="testing-private"):
+                self.assertTrue(client.get("/api/auth/config").json()["turnstile_active"])
+                self.assertNotIn("testing-private",client.get("/api/auth/config").text)
+                self.assertEqual(client.post("/api/login",json={}).status_code, 403)
+                self.assertEqual(client.post("/api/register",json={}).status_code, 403)
+                payload=dict(username="contracttest",password="testing-12345",turnstile_token="synthetic")
+                with patch("app.public_api.httpx.AsyncClient.post",new_callable=AsyncMock) as verify:
+                    def verdict(host,ok=True):
+                        return httpx.Response(200,request=httpx.Request("POST","https://example.invalid/"),
+                                              json={"success":ok,"hostname":host})
+                    verify.return_value=verdict("other.invalid")
+                    self.assertEqual(client.post("/api/register",json=payload).status_code,403)
+                    verify.return_value=verdict("testserver",False)
+                    self.assertEqual(client.post("/api/register",json=payload).status_code,403)
+                    verify.return_value=verdict("testserver")
+                    self.assertEqual(client.post("/api/register",json=payload).status_code,200)
+                    self.assertEqual(client.get("/api/bootstrap").status_code,200)
