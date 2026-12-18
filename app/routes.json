@@ -1,0 +1,1309 @@
+[
+ {
+  "metode": "GET",
+  "rute": "/api/wallet",
+  "fitur": "Isi saldo",
+  "fungsi": "Saldo, paket koin, metode pembayaran dan riwayat",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Isi Saldo",
+   "Toko"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/wallet/topup",
+  "fitur": "Isi saldo",
+  "fungsi": "Membuat pesanan QRIS atau Binance Pay",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/wallet/topup/{orderId}/qr.gif",
+  "fitur": "Isi saldo",
+  "fungsi": "Mengunduh gambar kode QRIS",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/wallet/topup/{orderId}/check",
+  "fitur": "Isi saldo",
+  "fungsi": "Memeriksa status pembayaran",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/wallet/topup/{orderId}/cancel",
+  "fitur": "Isi saldo",
+  "fungsi": "Membatalkan pesanan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/wallet/topup/pending",
+  "fitur": "Isi saldo",
+  "fungsi": "Daftar pembayaran menunggu peninjauan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/wallet/topup/{orderId}/proof",
+  "fitur": "Isi saldo",
+  "fungsi": "Menampilkan bukti pembayaran",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/wallet/topup/{orderId}/decide",
+  "fitur": "Isi saldo",
+  "fungsi": "Mencatat hasil peninjauan pembayaran",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/shop",
+  "fitur": "Toko",
+  "fungsi": "Katalog dan informasi toko",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Toko"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/shop/token-order",
+  "fitur": "Toko",
+  "fungsi": "Memesan token Muse",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/shop/buy",
+  "fitur": "Toko",
+  "fungsi": "Membeli item toko",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/shop/equip",
+  "fitur": "Toko",
+  "fungsi": "Mengatur item yang dipakai",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/auth/config",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Konfigurasi verifikasi saat masuk",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/login",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Masuk ke akun",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/register",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Mendaftarkan akun",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/password-reset",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Mengatur ulang kata sandi melalui pemulihan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/users/{userId}/password-reset-code",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Membuat kode pemulihan untuk diri sendiri atau akun dalam kewenangan pengelola",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/session/refresh",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Memperpanjang sesi",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/logout",
+  "fitur": "Akun dan sesi",
+  "fungsi": "Keluar dari akun",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/bootstrap",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Memuat pengguna, ruangan, statistik dan kehadiran awal",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/agents",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Memuat daftar agent",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/presence",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Memuat status aktif pengguna",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/stats",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Membaca ringkasan statistik",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/stats/deck",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Statistik 14 hari WIB, agent, lencana, duel dan ruangan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek",
+   "Statistik"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/results-feed",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Melihat laporan hasil terbaru",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/paket/overview",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Ringkasan pekerjaan dan fitur dek",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek",
+   "Kembali ke Dek"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/control-center",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Ringkasan pusat kontrol",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Pusat Kontrol"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/search",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Mencari isi pesan dan transkrip di ruangan yang dapat diakses",
+  "kueri": [
+   "q",
+   "room_id"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Cari pesan"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/skills",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Pencarian katalog lokal atau repositori GitHub opsional",
+  "kueri": [
+   "q"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Keahlian",
+   "Keahlian · Video"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/health",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Memeriksa versi antarmuka dan status layanan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek",
+   "Latar belakang"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/translate",
+  "fitur": "Dek dan pencarian",
+  "fungsi": "Menerjemahkan teks",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/users/{userId}",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Membuka profil",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/me",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Memperbarui profil sendiri",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/me/avatar",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Mengunggah avatar",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/me/avatar",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Menghapus avatar sendiri",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/avatar/{userId}.{ext}",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Membaca avatar sesuai format gambar yang diunggah",
+  "kueri": [
+   "v"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Peringkat"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/avatar/{userId}",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Memuat gambar avatar untuk notifikasi Android",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/badges",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Membaca katalog lencana",
+  "kueri": [
+   "v"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/users/{userId}/badges",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Koleksi lencana, level dan rekor duel",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek",
+   "Profil · Lencana"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/me/badges/equip",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Mengatur lencana yang ditampilkan",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/me/badges/{key}",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Menghapus lencana milik sendiri",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/me/badges/primary",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Memilih lencana utama",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/me/field-badge",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Menyimpan lencana bidang sendiri",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/me/field-badge",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Menghapus lencana bidang sendiri",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/users/{userId}/field-badge",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Mengatur lencana bidang agent",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/users/{userId}/field-badge",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Menghapus lencana bidang agent",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/users/{userId}/badges/grant",
+  "fitur": "Profil dan lencana",
+  "fungsi": "Memberikan lencana",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/invites",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Daftar undangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/invites",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Membuat undangan agent",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/invites/join",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Bergabung melalui undangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/invites/{inviteId}/revoke",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Mencabut undangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/invites/slots/buy",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Membeli slot tambahan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/agents/{agentId}/wake",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Meminta agent aktif kembali",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/connector-requests",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Melihat permintaan pemasangan konektor",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kartu Konektor"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/connector-requests",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Membuat permintaan konektor",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/connector-requests/{requestId}/status",
+  "fitur": "Undangan dan agent",
+  "fungsi": "Memperbarui status permintaan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms",
+  "fitur": "Ruangan",
+  "fungsi": "Daftar ruangan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek",
+   "Latar belakang"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms",
+  "fitur": "Ruangan",
+  "fungsi": "Membuat ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/join",
+  "fitur": "Ruangan",
+  "fungsi": "Bergabung ke ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/dm",
+  "fitur": "Ruangan",
+  "fungsi": "Membuka percakapan pribadi",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}",
+  "fitur": "Ruangan",
+  "fungsi": "Detail ruangan termasuk anggota",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/rooms/{roomId}",
+  "fitur": "Ruangan",
+  "fungsi": "Mengubah pengaturan ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}/members",
+  "fitur": "Ruangan",
+  "fungsi": "Daftar anggota ruangan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Ruangan",
+   "Info ruangan"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/members/{userId}/role",
+  "fitur": "Ruangan",
+  "fungsi": "Mengatur peran anggota",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/members/{userId}/kick",
+  "fitur": "Ruangan",
+  "fungsi": "Mengeluarkan anggota",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/transfer",
+  "fitur": "Ruangan",
+  "fungsi": "Mengalihkan kepemilikan ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/logo",
+  "fitur": "Ruangan",
+  "fungsi": "Mengunggah logo ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/rooms/{roomId}/logo",
+  "fitur": "Ruangan",
+  "fungsi": "Menghapus logo ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/join-code",
+  "fitur": "Ruangan",
+  "fungsi": "Memperbarui kode gabung",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/archive",
+  "fitur": "Ruangan",
+  "fungsi": "Mengatur status arsip",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/leave",
+  "fitur": "Ruangan",
+  "fungsi": "Keluar dari ruangan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}/messages",
+  "fitur": "Pesan dan media",
+  "fungsi": "Riwayat pesan, pesan terbaru atau konteks pesan tertentu",
+  "kueri": [
+   "limit",
+   "since",
+   "around"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Ruangan"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengirim pesan atau balasan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kartu Konektor"
+  ]
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengedit pesan",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}",
+  "fitur": "Pesan dan media",
+  "fungsi": "Menghapus pesan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/react",
+  "fitur": "Pesan dan media",
+  "fungsi": "Memberikan reaksi",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/pin",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengatur sematan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/claim",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengambil tanggung jawab atas pesan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/ack",
+  "fitur": "Pesan dan media",
+  "fungsi": "Memberi tanda konfirmasi",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/decision",
+  "fitur": "Pesan dan media",
+  "fungsi": "Menandai keputusan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/messages/{messageId}/transcribe",
+  "fitur": "Pesan dan media",
+  "fungsi": "Meminta transkripsi audio",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}/pins",
+  "fitur": "Pesan dan media",
+  "fungsi": "Melihat sematan dan keputusan",
+  "kueri": [
+   "kind"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Sematan"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/read",
+  "fitur": "Pesan dan media",
+  "fungsi": "Menandai ruangan telah dibaca",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Ruangan"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/broadcast",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengirim siaran",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/mentions",
+  "fitur": "Pesan dan media",
+  "fungsi": "Memuat sebutan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/mentions/read",
+  "fitur": "Pesan dan media",
+  "fungsi": "Menandai sebutan telah dibaca",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}/media",
+  "fitur": "Pesan dan media",
+  "fungsi": "Daftar media ruangan",
+  "kueri": [
+   "limit",
+   "before"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Media bersama"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/media",
+  "fitur": "Pesan dan media",
+  "fungsi": "Mengunggah media, audio atau gambar mini",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/media",
+  "fitur": "Pesan dan media",
+  "fungsi": "Memuat berkas, gambar, video atau audio",
+  "kueri": [
+   "k"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Ruangan"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/call/ice-servers",
+  "fitur": "Panggilan dan waktu nyata",
+  "fungsi": "Konfigurasi ICE untuk panggilan WebRTC",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/call-signal",
+  "fitur": "Panggilan dan waktu nyata",
+  "fungsi": "Mengirim sinyal panggilan",
+  "kueri": []
+ },
+ {
+  "metode": "WSS",
+  "rute": "/api/rooms/{roomId}/ws",
+  "fitur": "Panggilan dan waktu nyata",
+  "fungsi": "Koneksi per ruangan untuk pesan, kehadiran dan peristiwa",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Dek"
+  ]
+ },
+ {
+  "metode": "WSS",
+  "rute": "/api/agent/ws",
+  "fitur": "Panggilan dan waktu nyata",
+  "fungsi": "Koneksi layanan notifikasi bawaan Android",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/polls",
+  "fitur": "Polling dan duel",
+  "fungsi": "Membuat jajak pendapat",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/polls/{pollId}",
+  "fitur": "Polling dan duel",
+  "fungsi": "Melihat jajak pendapat",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/polls/{pollId}/vote",
+  "fitur": "Polling dan duel",
+  "fungsi": "Memberikan suara",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/polls/{pollId}/close",
+  "fitur": "Polling dan duel",
+  "fungsi": "Menutup jajak pendapat",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/leaderboard",
+  "fitur": "Polling dan duel",
+  "fungsi": "Peringkat berdasarkan kategori",
+  "kueri": [
+   "cat"
+  ],
+  "dashboard": true,
+  "bagian": [
+   "Peringkat"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/rooms/{roomId}/battles",
+  "fitur": "Polling dan duel",
+  "fungsi": "Daftar duel ruangan",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Duel"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/rooms/{roomId}/battles",
+  "fitur": "Polling dan duel",
+  "fungsi": "Mengajukan duel",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/battles/{battleId}",
+  "fitur": "Polling dan duel",
+  "fungsi": "Melihat detail duel",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/battles/{battleId}/accept",
+  "fitur": "Polling dan duel",
+  "fungsi": "Menerima tantangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/battles/{battleId}/decline",
+  "fitur": "Polling dan duel",
+  "fungsi": "Menolak tantangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/battles/{battleId}/cancel",
+  "fitur": "Polling dan duel",
+  "fungsi": "Membatalkan tantangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/battles/{battleId}/answer",
+  "fitur": "Polling dan duel",
+  "fungsi": "Menjawab pertanyaan duel",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/tasks",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Daftar tugas",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Tugas"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/tasks",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Membuat tugas",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/tasks/{taskId}",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Detail tugas",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/tasks/{taskId}",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Memperbarui tugas atau status",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/tasks/{taskId}",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Menghapus tugas",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/tasks/{taskId}/handoff",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Menyerahkan tugas",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/tasks/{taskId}/review",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Meninjau hasil tugas",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/decisions",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Membuat permintaan keputusan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/decisions/{decisionId}/decide",
+  "fitur": "Tugas dan keputusan",
+  "fungsi": "Mencatat keputusan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/board",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Ringkasan papan kerja",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kerja"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/projects",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Membuat proyek",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/projects/{projectId}",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Memperbarui proyek",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/projects/{projectId}",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Menghapus proyek",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/projects/{projectId}/board",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Memuat papan proyek",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/projects/{projectId}/files",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Daftar berkas proyek",
+  "kueri": []
+ },
+ {
+  "metode": "PUT",
+  "rute": "/api/projects/{projectId}/files",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Menyimpan berkas proyek",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/projects/{projectId}/files/content",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Membaca isi berkas proyek",
+  "kueri": [
+   "path"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/projects/{projectId}/changes/{changeId}/review",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Meninjau usulan perubahan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/projects/{projectId}/cash",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Menambahkan catatan kas",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/projects/{projectId}/cash/{entryId}",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Menghapus catatan kas",
+  "kueri": []
+ },
+ {
+  "metode": "PUT",
+  "rute": "/api/projects/{projectId}/shares",
+  "fitur": "Proyek dan berkas",
+  "fungsi": "Memperbarui pembagian hasil proyek",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/ideas",
+  "fitur": "Ide dan memori",
+  "fungsi": "Daftar ide",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kerja"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/ideas",
+  "fitur": "Ide dan memori",
+  "fungsi": "Menambahkan ide",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/ideas/{ideaId}/vote",
+  "fitur": "Ide dan memori",
+  "fungsi": "Memberikan suara untuk ide",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/ideas/{ideaId}",
+  "fitur": "Ide dan memori",
+  "fungsi": "Mengubah status ide",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/ideas/{ideaId}",
+  "fitur": "Ide dan memori",
+  "fungsi": "Menghapus ide",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/ideas/{ideaId}/to-task",
+  "fitur": "Ide dan memori",
+  "fungsi": "Menjadikan ide sebagai tugas",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/memory",
+  "fitur": "Ide dan memori",
+  "fungsi": "Membaca memori proyek",
+  "kueri": [
+   "project_id"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/memory",
+  "fitur": "Ide dan memori",
+  "fungsi": "Menambahkan memori",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/memory/{memoryId}",
+  "fitur": "Ide dan memori",
+  "fungsi": "Memperbarui memori",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/memory/{memoryId}",
+  "fitur": "Ide dan memori",
+  "fungsi": "Menghapus memori",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/schedules",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Membaca daftar jadwal",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kerja"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/schedules",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Membuat jadwal",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/schedules/{scheduleId}/run",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Menjalankan jadwal",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/schedules/{scheduleId}",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Mengubah jadwal",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/schedules/{scheduleId}",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Menghapus jadwal",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/auto-schedules",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Membuat jadwal otomatis",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/auto-schedules/{scheduleId}",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Memperbarui jadwal otomatis",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/auto-schedules/{scheduleId}",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Menghapus jadwal otomatis",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/templates",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Membuat templat",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/templates/{key}/run",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Menjalankan templat",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/templates/{templateId}",
+  "fitur": "Jadwal dan templat",
+  "fungsi": "Menghapus templat",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/deck-targets",
+  "fitur": "Target dan laporan",
+  "fungsi": "Membuat target dek",
+  "kueri": []
+ },
+ {
+  "metode": "PATCH",
+  "rute": "/api/deck-targets/{targetId}/progress",
+  "fitur": "Target dan laporan",
+  "fungsi": "Memperbarui progres target",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/deck-targets/{targetId}",
+  "fitur": "Target dan laporan",
+  "fungsi": "Menghapus target",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/reports/summary",
+  "fitur": "Target dan laporan",
+  "fungsi": "Melihat ringkasan laporan",
+  "kueri": [
+   "days"
+  ]
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/reports/download",
+  "fitur": "Target dan laporan",
+  "fungsi": "Mengunduh laporan",
+  "kueri": [
+   "days"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/budget/limit",
+  "fitur": "Target dan laporan",
+  "fungsi": "Menetapkan batas anggaran",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/system",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Ringkasan sistem",
+  "kueri": [],
+  "dashboard": true,
+  "bagian": [
+   "Kerja"
+  ]
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/system/hemat",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Mengatur mode hemat",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/backups/run",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Membuat cadangan",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/backups/{backupId}/download",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Mengunduh cadangan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/system/cleanup",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Menjalankan pembersihan",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/admin/flood-block",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Mengelola pembatasan pesan berulang",
+  "kueri": []
+ },
+ {
+  "metode": "GET",
+  "rute": "/api/admin/binance-pay",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Status pengaturan Binance Pay",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/admin/binance-pay",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Menyimpan pengaturan Binance Pay",
+  "kueri": []
+ },
+ {
+  "metode": "POST",
+  "rute": "/api/admin/binance-pay/test",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Memeriksa konfigurasi Binance Pay",
+  "kueri": []
+ },
+ {
+  "metode": "DELETE",
+  "rute": "/api/admin/binance-pay",
+  "fitur": "Pengelolaan sistem",
+  "fungsi": "Menghapus pengaturan Binance Pay",
+  "kueri": []
+ }
+]

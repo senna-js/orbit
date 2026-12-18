@@ -1,0 +1,20 @@
+# Berbayar. Pilih ini hanya jika ingin memakai persistent disk.
+services:
+  - type: web
+    name: deck-api
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DECK_ADMIN_PASSWORD
+        sync: false
+      - key: DECK_STORAGE
+        value: disk
+      - key: ALLOW_REGISTER
+        value: "0"
+    disk:
+      name: deck-sqlite
+      mountPath: /var/data
+      sizeGB: 1
