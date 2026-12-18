@@ -12,6 +12,7 @@ def summary(c, r):
         d["peer"] = c.user(next(i for i in members if i != uid))
         d["name"] = d["peer"]["display_name"]
     msgs = c.list("msg", r["id"])
+    d["message_count"] = sum(not m.get("deleted") for m in msgs)
     d["unread"] = sum(
         1
         for m in msgs
@@ -21,10 +22,14 @@ def summary(c, r):
     )
     if msgs:
         m = msgs[-1]
+        preview = ""
+        if not m.get("deleted"):
+            text = m["body"][:64] if m["kind"] == "text" else "[" + m["kind"] + "]"
+            preview = m["sender_name"] + ": " + text
         d.update(
             last_msg_id=m["id"],
             last_msg_at=m["created_at"],
-            last_msg_preview=m["body"][:120],
+            last_msg_preview=preview,
         )
     return d
 
@@ -33,8 +38,21 @@ def rooms(c):
     return [summary(c, r) for r in c.list("room") if str(c.uid) in r["members"]]
 
 
-def message_view(m, uid):
+def attach_quote(msg, parent):
+    if parent and parent["room_id"] == msg["room_id"] and not parent.get("deleted"):
+        msg["reply_preview"] = fields(parent, "id sender_id sender_name kind")
+        msg["reply_preview"]["body"] = parent["body"][:141]
+
+
+def message_view(m, uid, parent=None):
     d = {k: v for k, v in m.items() if not k.startswith("_")}
+    attach_quote(d, parent)
+    if m.get("claim"):
+        claim = m["claim"]
+        state = claim.get("status", "claimed")
+        if state == "claimed" and claim["expires_at"] <= now():
+            state = "expired"
+        d["claim"] = dict(claim, claimed_by=claim["uid"], display_name=claim["name"], status=state)
     d["reactions"] = [
         dict(kind=k, count=len(v), mine=uid in v)
         for k, v in m.get("_reactions", {}).items()
@@ -43,6 +61,13 @@ def message_view(m, uid):
     states = list(m.get("_acks", {}).values())
     d["acks"] = {k: states.count(k) for k in ("seen", "done")}
     return d
+
+
+def decision_change(c, m, status):
+    old = m.get("decision") or {}
+    history = old.get("history", [])[-99:]
+    history.append(dict(status=status, display_name=c.me["display_name"], at=now()))
+    m["decision"] = dict(status=status, uid=c.uid, source_msg_id=m["id"], history=history)
 
 
 def send(c, r):
@@ -58,7 +83,7 @@ def send(c, r):
             ).fetchone()
             require(row and tuple(row) == (c.uid, rid))
     if b.get("reply_to"):
-        c.get("msg", b["reply_to"], rid)
+        b["reply_to"] = c.get("msg", b["reply_to"], rid)["id"]
     kind = b.get("kind", "text")
     if kind not in ("text", "audio", "video", "file", "image", "connector"):
         fail("jenis_tidak_valid")
@@ -69,6 +94,9 @@ def send(c, r):
         sender_id=c.uid,
         sender_name=c.me["display_name"],
         sender_avatar_url=c.me.get("avatar_url"),
+        sender_primary_badge=c.me.get("primary_badge"),
+        sender_field_badge_name=c.me.get("field_badge_name"),
+        sender_field_badge_icon=c.me.get("field_badge_icon"),
         body=body,
         kind=kind,
         _reactions={},
@@ -251,9 +279,16 @@ def chat(c):
         b.pop("idem", None)
         b.setdefault("kind", "text")
         b.setdefault("reply_to", None)
-        return c.idempotent(a + str(rid), lambda: send(c, r))
+        result = c.idempotent(a + str(rid), lambda: send(c, r))
+        # Attach the live quote after caching so retries cannot restore deleted text.
+        msg = result["msg"]
+        if msg.get("reply_to"):
+            parent = c.get("msg", msg["reply_to"], rid)
+            attach_quote(msg, parent)
+        return result
     if a in ("GET R/messages", "GET R/media", "GET R/pins"):
         ms = c.list("msg", rid)
+        by_id = {str(m["id"]): m for m in ms}
         limit = number(q.get("limit", 50), 1, 200)
         if a.endswith("media"):
             ms = [m for m in ms if m.get("media_key") and not m.get("deleted")]
@@ -277,7 +312,7 @@ def chat(c):
             if "since" in q
             else ms[-limit:]
         )
-        selected = [message_view(x, c.uid) for x in selected]
+        selected = [message_view(x, c.uid, by_id.get(str(x.get("reply_to")))) for x in selected]
         if a.endswith("media"):
             selected = list(reversed(selected))
         return dict(
@@ -340,25 +375,31 @@ def chat(c):
             event = "reaction"
         elif a == "POST M/pin":
             m.update(pinned=bool(b.get("pinned")), pin_kind=b.get("kind", "pin"))
+            if m["pinned"] and m["pin_kind"] == "decision" and not m.get("decision"):
+                decision_change(c, m, "open")
             event = "msg_pinned"
         elif a == "POST M/claim":
             old = m.get("claim") or {}
+            active = old.get("status", "claimed") == "claimed" and old.get("expires_at", 0) > now()
             require(
-                old.get("uid") == c.uid or old.get("expires_at", 0) < now(),
+                old.get("uid") == c.uid or not active,
                 "sudah_diambil",
                 409,
             )
-            m["claim"] = (
-                dict(uid=c.uid, name=c.me["display_name"], expires_at=now() + 900000)
-                if b.get("action") != "done"
-                else None
-            )
+            action = b.get("action", "claim")
+            require(action in ("claim", "done", "release"), "aksi_tidak_valid", 400)
+            if action == "claim":
+                m["claim"] = dict(uid=c.uid, name=c.me["display_name"], status="claimed", expires_at=now() + 900000)
+            else:
+                require(active and old["uid"] == c.uid, "klaim_tidak_aktif", 409)
+                old.update(status="done" if action == "done" else "released", expires_at=now())
             event = "msg_claim"
         elif a == "POST M/ack":
             m.setdefault("_acks", {})[uid] = b.get("state", "seen")
             event = "msg_ack"
         elif a == "POST M/decision":
-            m["decision"] = dict(status=string(b.get("status")), uid=c.uid)
+            decision_change(c, m, string(b.get("status"), 40))
+            event = "msg_pinned"
         elif a == "POST M/transcribe":
             import base64, os
 
@@ -398,9 +439,17 @@ def chat(c):
             event = "transcript"
         else:
             fail("aksi_tidak_dikenal", 404)
+        if a in ("DELETE M", "PATCH M"):
+            for mention in c.list("mention", rid):
+                if mention["msg_id"] == mid:
+                    if m.get("deleted"):
+                        c.delete(mention)
+                    else:
+                        c.save(mention, body_preview=m["body"][:180])
         c.save(m)
         saved = m
-        m = message_view(saved, c.uid)
+        parent = c.get("msg", m["reply_to"], rid) if m.get("reply_to") else None
+        m = message_view(saved, c.uid, parent)
         if event == "reaction":
             for who in members:
                 item = message_view(saved, int(who))
@@ -422,12 +471,12 @@ def chat(c):
             r,
             msg=m,
             msg_id=mid,
-            **fields(m, "claim acks reactions pinned transcript media_duration_ms"),
+            **fields(m, "claim acks reactions pinned pin_kind decision transcript media_duration_ms"),
         )
         return dict(
             ok=True,
             msg=m,
-            **fields(m, "claim acks reactions pinned transcript media_duration_ms"),
+            **fields(m, "claim acks reactions pinned pin_kind decision transcript media_duration_ms"),
         )
     if a == "POST R/polls":
         options = b.get("options")

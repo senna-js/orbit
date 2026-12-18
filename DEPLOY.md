@@ -1,4 +1,4 @@
-# Deck API 0.3.0 di Render
+# Deck API 0.3.3 di Render
 
 ## Pilih konfigurasi
 
@@ -51,3 +51,10 @@ Jangan pakai cache untuk /api/* dan pastikan WebSocket diizinkan. Token berada d
 - [Render Blueprint](https://render.com/docs/blueprint-spec)
 - [Cloudflare Containers](https://developers.cloudflare.com/containers/pricing/)
 - [Disk Cloudflare Containers](https://developers.cloudflare.com/containers/faq/)
+
+## Kendala saat deploy pertama
+
+- Jika muncul pesan tentang DECK_ADMIN_PASSWORD, buka layanan API di Render, pilih Environment dan isi DECK_ADMIN_PASSWORD dengan sandi admin baru 16–256 karakter. Pilih Save and deploy. Gunakan sandi yang berbeda dari sandi PostgreSQL. Pengaturan ini hanya membuat admin saat belum ada pengguna.
+- Versi 0.3.1 menetapkan HOME ke direktori data milik pengguna deck sebelum membuka PostgreSQL. Jika memakai 0.3.0 dalam mode postgres dan muncul Permission denied untuk /root/.postgresql/postgresql.crt, tambahkan HOME dengan nilai /data di Environment atau ganti app/render_start.py dengan versi 0.3.1. Pertahankan TLS pada DATABASE_URL.
+
+Panduan patch untuk tiga respons publik tersedia di [KOMPATIBILITAS.md](KOMPATIBILITAS.md).

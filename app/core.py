@@ -231,7 +231,9 @@ class Context:
 
     def user(self, id):
         u = self.get("user", id)
-        return {k: v for k, v in u.items() if not k.startswith("_")}
+        public = {k: v for k, v in u.items() if not k.startswith("_")}
+        public["is_deck_owner"] = bool(u.get("is_admin"))
+        return public
 
     def room(self, id):
         r = self.get("room", id)

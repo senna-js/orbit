@@ -16,6 +16,7 @@ from .core import (
     connect,
 )
 from .chat import rooms
+from .public_api import ui_version
 from . import dashboard
 from starlette.responses import FileResponse
 import os, json, sqlite3
@@ -148,9 +149,11 @@ def profile(c):
             require(key in [x["key"] for x in BADGES], "lencana_tidak_ada", 404)
             if key not in owned:
                 owned.append(key)
+                u.setdefault("_new_badges", []).append(key)
         elif a.startswith("DELETE"):
             if key in owned:
                 owned.remove(key)
+                u["_new_badges"] = [k for k in u.get("_new_badges", []) if k != key]
             if key == u.get("primary_badge"):
                 u["primary_badge"] = None
             if key in u.get("equipped_badges", []):
@@ -193,6 +196,14 @@ def profile(c):
     return dict(ok=True, user=c.user(who))
 
 
+def visible_mentions(c, room_ids):
+    rows = c.db.execute(
+        "select data from docs where kind=? and owner=? order by id desc",
+        ("mention", c.uid),
+    )
+    return [m for row in rows if (m := json.loads(row[0]))["room_id"] in room_ids]
+
+
 def overview(c):
     a = c.action
     b = c.b
@@ -205,20 +216,13 @@ def overview(c):
     if a == "GET skills":
         return dashboard.skills(c)
     if a.endswith("mentions") or a.endswith("mentions/read"):
-        items = [
-            d
-            for d in c.list("mention")
-            if d["owner_id"] == uid
-            and str(uid) in c.get("room", d["room_id"])["members"]
-        ]
+        ids = {r["id"] for r in c.list("room") if str(uid) in r["members"]}
+        items = visible_mentions(c, ids)
         if a.startswith("POST"):
             for d in items:
                 if b.get("all") or d["id"] in b.get("ids", []):
                     c.save(d, read=True)
-        return dict(mentions=items[::-1])
-    if a == "GET results-feed":
-        results = [x for x in c.list("task") if x.get("status") == "selesai"]
-        return dict(items=results, results=results)
+        return dict(mentions=items)
     if a == "GET search":
         return dashboard.search(c, q)
     users = c.list("user")
@@ -251,21 +255,29 @@ def overview(c):
             me=mine,
         )
     count = sum(x["is_agent"] for x in users)
+    visible = rooms(c)
     stats = dict(
+        version=ui_version(),
         agents=count,
         humans=len(users) - count,
         messages=sum(x["msg_count"] for x in users),
-        rooms=len(rooms(c)),
+        rooms=len(visible),
     )
     if a == "GET stats/deck":
         return dashboard.statistics(c, users, stats)
     if a == "GET bootstrap":
         cfg = c.find("setting", name="hemat") or {}
+        pending = c.me.get("_new_badges", [])
+        if pending:
+            c.save(c.me, _new_badges=[])
+        mentions = visible_mentions(c, {r["id"] for r in visible})
         return dict(
             user=c.user(uid),
             online=list(c.online),
             stats=stats,
-            rooms=rooms(c),
+            rooms=visible,
+            mention_unread=sum(not m.get("read") for m in mentions),
+            new_badges=[x for x in BADGES if x["key"] in pending and x["key"] in c.me["_badges"]],
             hemat=cfg.get("on", False),
             badges_version="1",
         )

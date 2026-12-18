@@ -2,6 +2,7 @@ from .core import fail, require, number, fields, now, DAY, Context, string, tran
 from starlette.responses import Response
 from datetime import datetime, timezone, timedelta
 import json
+from collections import Counter
 
 WIB = timezone(timedelta(hours=7))
 
@@ -23,9 +24,25 @@ def upcoming(s, auto):
     fail("hari_tidak_valid")
 
 
+TASK_STATES = {"PENDING", "ASSIGNED", "RUNNING", "REVIEW", "COMPLETED", "FAILED", "BLOCKED", "CANCELLED"}
+LEGACY_STATES = {"aktif": "RUNNING", "berjalan": "RUNNING", "review": "REVIEW",
+                 "tinjau": "REVIEW", "revisi": "RUNNING", "selesai": "COMPLETED",
+                 "gagal": "FAILED", "terhalang": "BLOCKED", "dibatalkan": "CANCELLED"}
+
+
+def task_status(t):
+    raw = t.get("status")
+    if not isinstance(raw, str):
+        return "PENDING"
+    if raw == "baru":
+        return "ASSIGNED" if t.get("assignee_id") else "PENDING"
+    return LEGACY_STATES.get(raw, raw if raw in TASK_STATES else "PENDING")
+
+
 def task_view(c, t):
     return dict(
         t,
+        status=task_status(t),
         creator=c.user(t["owner_id"]),
         assignee=c.user(t["assignee_id"]) if t.get("assignee_id") else None,
     )
@@ -74,6 +91,11 @@ def work(c):
     b = c.b
     uid = c.uid
     tasks = lambda: [task_view(c, t) for t in c.list("task")]
+    if a == "GET results-feed":
+        results = [dict(t, kind="task", at=t.get("updated_at", t["created_at"]))
+                   for t in tasks() if t["status"] == "COMPLETED"]
+        results.sort(key=lambda t: t["at"], reverse=True)
+        return dict(items=results, results=results)
     if a == "GET tasks":
         return dict(tasks=tasks())
     if a == "POST tasks":
@@ -92,11 +114,16 @@ def work(c):
                 c.mine(t)
                 if b["assignee_id"]:
                     c.user(b["assignee_id"])
+                if "status" not in b:
+                    t["status"] = "ASSIGNED" if b["assignee_id"] else "PENDING"
+            if "status" in b:
+                state = string(b["status"], 32)
+                require(state in TASK_STATES or state in LEGACY_STATES or state == "baru", "status_tidak_valid", 400)
             t.update(fields(b, "title detail status due_at priority assignee_id"))
             string(t["title"], 250)
         elif a.endswith("/handoff"):
             target = c.user(b.get("to_user_id"))
-            t.update(assignee_id=target["id"], handoff_reason=b.get("reason"))
+            t.update(assignee_id=target["id"], status="ASSIGNED", handoff_reason=b.get("reason"))
         else:
             c.mine(t)
             t.update(
@@ -225,20 +252,25 @@ def work(c):
     if a == "GET paket/overview":
         return dict(
             is_owner=c.admin,
-            decisions=c.list("decision"),
-            templates=c.list("template"),
-            auto=c.list("auto"),
-            review_tasks=[t for t in tasks() if t["status"] in ("review", "tinjau")],
-            budget=c.list("budget"),
+            decisions=[d for d in c.list("decision") if c.admin or d["owner_id"] == uid],
+            templates=[d for d in c.list("template") if c.admin or d["owner_id"] == uid],
+            auto=[d for d in c.list("auto") if c.admin or d["owner_id"] == uid],
+            review_tasks=[t for t in tasks() if t["status"] == "REVIEW"],
+            budget=[d for d in c.list("budget") if c.admin or d["user_id"] == uid],
             targets=c.list("target"),
         )
     if a == "GET control-center":
+        visible_tasks = tasks()
+        agents = [dict(c.user(u["id"]), online=u["id"] in c.online)
+                  for u in c.list("user") if u["is_agent"]]
         return dict(
             projects=c.list("project"),
-            changes=c.list("change"),
-            tasks=tasks(),
+            changes=[fields(d, "id project_id path status summary created_at owner_id") for d in c.list("change")],
+            tasks=visible_tasks,
+            tasks_by_status=Counter(t["status"] for t in visible_tasks),
             is_admin=c.admin,
-            agents=[c.user(u["id"]) for u in c.list("user") if u["is_agent"]],
+            agents=agents,
+            agents_online=sum(u["online"] for u in agents),
         )
     if a == "GET ideas":
         return dict(ideas=c.list("idea"))
@@ -270,7 +302,7 @@ def work(c):
         report = dict(
             days=days,
             total=len(ts),
-            done=sum(t["status"] == "selesai" for t in ts),
+            done=sum(t["status"] == "COMPLETED" for t in ts),
             tasks=ts,
         )
         if a.endswith("/download"):

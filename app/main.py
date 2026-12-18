@@ -91,6 +91,8 @@ def dispatch(row, params, q, token, raw, mime, online):
             or a == "GET leaderboard"
         ):
             fn = overview
+        elif a in ("GET control-center", "GET paket/overview", "GET results-feed"):
+            fn = work
         elif a in PUBLIC:
             fn = session
         elif path == "invites/slots/buy" or path.startswith("admin/binance-pay"):
@@ -195,11 +197,13 @@ async def websocket(ws):
         def lookup():
             db = connect()
             try:
-                return resolve(db, token)
+                user_id = resolve(db, token)
+                name = Context(db, user_id).me["display_name"] if user_id else None
+                return user_id, name
             finally:
                 db.close()
 
-        uid = await run_in_threadpool(lookup)
+        uid, display_name = await run_in_threadpool(lookup)
         if not uid or not await run_in_threadpool(valid, uid, rid, token):
             return await ws.close(code=1008)
         out = asyncio.Queue(100)
@@ -238,7 +242,7 @@ async def websocket(ws):
                         (
                             {u for u, r, _, _ in clients.values() if r == rid},
                             rid,
-                            dict(t="typing", uid=uid, room_id=rid),
+                            dict(t="typing", uid=uid, room_id=rid, name=display_name),
                         )
                     ]
                 )

@@ -6,9 +6,13 @@ import httpx
 from .core import POSTGRES, ORIGIN, fail
 
 
+def ui_version():
+    return os.getenv("DECK_UI_VERSION") or "0.3.3"
+
+
 def health():
     # Render polls this liveness route. Avoid opening a new DB connection on each poll.
-    return dict(ok=True, app="Deck API", version=os.getenv("DECK_UI_VERSION") or "0.3.2",
+    return dict(ok=True, app="Deck API", version=ui_version(),
                 db="postgresql" if POSTGRES else "sqlite")
 
 

@@ -396,6 +396,10 @@ class TestAPI(unittest.TestCase):
                     invite_code="abc",
                     idempotency_key="test",
                 )
+                history = get("shop", a)["token_orders"][0]
+                self.assertEqual(history["price_coins"], 20)
+                self.assertNotIn("abc", history["invite_code"])
+                self.assertFalse(get("shop", b)["token_orders"])
             post("admin/flood-block", root, user_id=i, blocked=False)
             post("system/hemat", root, on=True)
             post("system/cleanup", root)
@@ -519,3 +523,92 @@ class TestAPI(unittest.TestCase):
                     verify.return_value=verdict("testserver")
                     self.assertEqual(client.post("/api/register",json=payload).status_code,200)
                     self.assertEqual(client.get("/api/bootstrap").status_code,200)
+
+    def test_z_signed_in(self):
+        with TestClient(app) as client:
+            def account(name, admin=False):
+                with transaction() as db:
+                    c = Context(db)
+                    u = c.create_user(dict(username=name, password="local-test-4567"), admin=admin)
+                    return u["id"], {"Authorization": "Bearer " + c.login(u)["token"]}
+
+            _, owner = account("dek_owner_test", True)
+            uid, guest = account("dek_guest_test")
+
+            def api(path, headers=guest, method="GET", body=None, expected=200):
+                res = client.request(method, "/api/" + path, headers=headers, json=body)
+                self.assertEqual(res.status_code, expected, (method, path, res.status_code))
+                return res.json()
+
+            def post(path, user, status=200, **data):
+                return api(path, user, "POST", data, status)
+
+            self.assertTrue(api("wallet", owner)["is_owner"])
+            self.assertFalse(api("wallet")["is_owner"])
+            self.assertTrue(api("bootstrap", owner)["user"]["is_deck_owner"])
+            post(f"users/{uid}/badges/grant", owner, key="team")
+            boot = api("bootstrap")
+            self.assertEqual(boot["stats"]["version"], api("health")["version"])
+            self.assertFalse(boot["user"]["is_deck_owner"])
+            self.assertFalse(any(k.startswith("_") for k in boot["user"]))
+            self.assertEqual([b["key"] for b in boot["new_badges"]], ["team"])
+            self.assertEqual(api("bootstrap")["new_badges"], [])
+            task = post("tasks", owner, title="Tes kontrol")["task"]
+            self.assertEqual(task["status"], "PENDING")
+            self.assertFalse(api("paket/overview")["is_owner"])
+            control = api("control-center")
+            self.assertGreaterEqual(control["tasks_by_status"]["PENDING"], 1)
+            task_path = "tasks/" + str(task["id"])
+            assigned = api(task_path, owner, "PATCH", {"assignee_id":uid})
+            self.assertEqual(assigned["task"]["status"], "ASSIGNED")
+            api(task_path, owner, "PATCH", {"status":"REVIEW"})
+            self.assertIn(task["id"], [t["id"] for t in api("paket/overview")["review_tasks"]])
+            post(task_path + "/review", owner, action="approve")
+            self.assertIn(task["id"], [t["id"] for t in api("results-feed")["items"] if t["kind"] == "task"])
+            self.assertEqual(control["agents_online"], sum(a["online"] for a in control["agents"]))
+            created = post("rooms", owner, name="Tes sebutan")
+            rid = created["room_id"]
+            room = f"rooms/{rid}"
+            path = room + "/messages"
+            post("rooms/join", guest, code=created["code"])
+            first = post(path, owner, 201, body="Halo @dek_guest_test")["msg"]
+            mid = first["id"]
+            self.assertEqual(api("bootstrap")["mention_unread"], 1)
+            self.assertEqual(api("bootstrap", owner)["mention_unread"], 0)
+            post("mentions/read", guest, ids=[api("mentions")["mentions"][0]["id"]])
+            self.assertEqual(api("bootstrap")["mention_unread"], 0)
+            payload = dict(body="balasan", reply_to=mid, idempotency_key="reply-test")
+            with client.websocket_connect("/api/" + room + "/ws", headers=guest) as ws:
+                self.assertEqual(ws.receive_json()["t"], "hello")
+                self.assertEqual(ws.receive_json()["t"], "presence")
+                ws.send_json({"t": "typing", "name": "spoof"})
+                self.assertEqual(ws.receive_json()["name"], "dek_guest_test")
+                reply = post(path, guest, 201, **payload)["msg"]
+                self.assertEqual(ws.receive_json()["msg"]["reply_preview"]["body"], first["body"])
+                endpoint = path + "/" + str(reply["id"])
+                claim = post(endpoint + "/claim", guest, action="claim")["claim"]
+                self.assertEqual(claim["claimed_by"], uid)
+                self.assertEqual(ws.receive_json()["claim"]["display_name"], "dek_guest_test")
+                post(endpoint + "/claim", owner, 409, action="done")
+                post(endpoint + "/claim", guest, action="done")
+                self.assertEqual(ws.receive_json()["claim"]["status"], "done")
+                pin = post(endpoint + "/pin", guest, pinned=True, kind="decision")
+                self.assertEqual(pin["decision"]["status"], "open")
+                self.assertEqual(ws.receive_json()["pin_kind"], "decision")
+                api(endpoint + "/decision", guest, "POST", {"status": "done"})
+                event = ws.receive_json()
+                self.assertEqual(event["t"], "msg_pinned")
+                self.assertEqual([h["status"] for h in event["decision"]["history"]], ["open", "done"])
+            self.assertEqual(api(room + "/pins?kind=decision")["pins"][0]["reply_preview"]["id"], mid)
+            post("rooms/1/messages", guest, 404, body="beda ruang", reply_to=mid)
+            api(path + "/" + str(mid), owner, "DELETE")
+            self.assertNotIn("reply_preview", api(path)["messages"][-1])
+            self.assertNotIn("reply_preview", post(path, guest, **payload)["msg"])
+            self.assertEqual(api("mentions")["mentions"], [])
+            summary = next(r for r in api("bootstrap")["rooms"] if r["id"] == rid)
+            self.assertEqual(summary["message_count"], 1)
+            post(path, owner, 201, body="Kedua @dek_guest_test")
+            post(room + "/leave", guest)
+            self.assertEqual(api("bootstrap")["mention_unread"], 0)
+            self.assertEqual(api("mentions")["mentions"], [])
+            api(path, guest, expected=403)

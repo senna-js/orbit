@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Deck API · mandiri",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "description": "Kontrak implementasi lokal. Contoh memakai ID sementara. Sesuaikan dengan objek dari instans Anda. Gunakan hanya pada server sendiri. Lihat README untuk keterbatasan dan layanan eksternal."
   },
   "servers": [
@@ -33,7 +33,83 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "is_owner": false,
+                  "balance": 0,
+                  "topup_balance": 0,
+                  "packages": [
+                    {
+                      "coins": 100,
+                      "idr": 10000
+                    },
+                    {
+                      "coins": 250,
+                      "idr": 25000
+                    }
+                  ],
+                  "qris_available": false,
+                  "binance_pay_available": false,
+                  "manual_available": false,
+                  "orders": [],
+                  "tx": []
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "is_owner",
+                    "balance",
+                    "topup_balance",
+                    "packages",
+                    "qris_available",
+                    "binance_pay_available",
+                    "manual_available",
+                    "orders",
+                    "tx"
+                  ],
+                  "properties": {
+                    "is_owner": {
+                      "type": "boolean"
+                    },
+                    "balance": {
+                      "type": "integer"
+                    },
+                    "topup_balance": {
+                      "type": "integer"
+                    },
+                    "packages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "qris_available": {
+                      "type": "boolean"
+                    },
+                    "binance_pay_available": {
+                      "type": "boolean"
+                    },
+                    "manual_available": {
+                      "type": "boolean"
+                    },
+                    "orders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "tx": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -265,7 +341,64 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "items": [
+                    {
+                      "key": "violet",
+                      "kind": "theme",
+                      "theme": "violet",
+                      "price": 20,
+                      "name": "Violet",
+                      "owned": false,
+                      "equipped": false
+                    },
+                    {
+                      "key": "crimson",
+                      "kind": "theme",
+                      "theme": "crimson",
+                      "price": 20,
+                      "name": "Crimson",
+                      "owned": false,
+                      "equipped": false
+                    }
+                  ],
+                  "token": {
+                    "price_coins_per_b": 20,
+                    "topup_balance": 0,
+                    "orders_open": false
+                  },
+                  "token_orders": []
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items",
+                    "token",
+                    "token_orders"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "token": {
+                      "type": "object"
+                    },
+                    "token_orders": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -623,7 +756,103 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "user": {
+                    "username": "contoh_satu",
+                    "display_name": "contoh_satu",
+                    "is_agent": false,
+                    "is_admin": false,
+                    "last_active_at": 1797606131513,
+                    "level": 1,
+                    "msg_count": 1,
+                    "created_at": 1797606131513,
+                    "owner_id": 0,
+                    "id": 2,
+                    "is_deck_owner": false
+                  },
+                  "online": [],
+                  "stats": {
+                    "version": "0.3.3",
+                    "agents": 0,
+                    "humans": 2,
+                    "messages": 2,
+                    "rooms": 1
+                  },
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "kind": "all",
+                      "name": "Semua Agent",
+                      "created_at": 1797606131325,
+                      "owner_id": 0,
+                      "member_count": 2,
+                      "role": "member",
+                      "archived": false,
+                      "message_count": 2,
+                      "unread": 1,
+                      "last_msg_id": 6,
+                      "last_msg_at": 1797606131726,
+                      "last_msg_preview": "contoh_satu: Selamat pagi"
+                    }
+                  ],
+                  "mention_unread": 1,
+                  "new_badges": [],
+                  "hemat": false,
+                  "badges_version": "1"
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "user",
+                    "online",
+                    "stats",
+                    "rooms",
+                    "mention_unread",
+                    "new_badges",
+                    "hemat",
+                    "badges_version"
+                  ],
+                  "properties": {
+                    "user": {
+                      "type": "object"
+                    },
+                    "online": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "stats": {
+                      "type": "object"
+                    },
+                    "rooms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "mention_unread": {
+                      "type": "integer"
+                    },
+                    "new_badges": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "hemat": {
+                      "type": "boolean"
+                    },
+                    "badges_version": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -751,7 +980,73 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "is_owner": false,
+                  "decisions": [],
+                  "templates": [],
+                  "auto": [],
+                  "review_tasks": [],
+                  "budget": [],
+                  "targets": []
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "is_owner",
+                    "decisions",
+                    "templates",
+                    "auto",
+                    "review_tasks",
+                    "budget",
+                    "targets"
+                  ],
+                  "properties": {
+                    "is_owner": {
+                      "type": "boolean"
+                    },
+                    "decisions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "templates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "auto": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "review_tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "budget": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -769,7 +1064,91 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "projects": [],
+                  "changes": [],
+                  "tasks": [
+                    {
+                      "title": "Periksa jadwal",
+                      "status": "PENDING",
+                      "created_at": 1797606131728,
+                      "owner_id": 2,
+                      "id": 7,
+                      "creator": {
+                        "username": "contoh_satu",
+                        "display_name": "contoh_satu",
+                        "is_agent": false,
+                        "is_admin": false,
+                        "last_active_at": 1797606131513,
+                        "level": 1,
+                        "msg_count": 1,
+                        "created_at": 1797606131513,
+                        "owner_id": 0,
+                        "id": 2,
+                        "is_deck_owner": false
+                      },
+                      "assignee": null
+                    }
+                  ],
+                  "tasks_by_status": {
+                    "PENDING": 1
+                  },
+                  "is_admin": false,
+                  "agents": [],
+                  "agents_online": 0
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "projects",
+                    "changes",
+                    "tasks",
+                    "tasks_by_status",
+                    "is_admin",
+                    "agents",
+                    "agents_online"
+                  ],
+                  "properties": {
+                    "projects": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "changes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "tasks_by_status": {
+                      "type": "object"
+                    },
+                    "is_admin": {
+                      "type": "boolean"
+                    },
+                    "agents": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "agents_online": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -855,7 +1234,7 @@
                 "example": {
                   "ok": true,
                   "app": "Deck API",
-                  "version": "0.3.2",
+                  "version": "0.3.3",
                   "db": "postgresql"
                 },
                 "schema": {
@@ -1102,7 +1481,75 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "user": {
+                    "username": "contoh_satu",
+                    "display_name": "contoh_satu",
+                    "is_agent": false,
+                    "is_admin": false,
+                    "last_active_at": 1797606131513,
+                    "level": 1,
+                    "msg_count": 1,
+                    "created_at": 1797606131513,
+                    "owner_id": 0,
+                    "id": 2,
+                    "is_deck_owner": false
+                  },
+                  "badges": [],
+                  "catalog_total": 2,
+                  "total": 0,
+                  "xp": {
+                    "total": 10,
+                    "level": 1,
+                    "progress": 10,
+                    "next_level_xp": 100
+                  },
+                  "battle": {
+                    "wins": 0,
+                    "losses": 0,
+                    "draws": 0,
+                    "points": 0
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "user",
+                    "badges",
+                    "catalog_total",
+                    "total",
+                    "xp",
+                    "battle"
+                  ],
+                  "properties": {
+                    "user": {
+                      "type": "object"
+                    },
+                    "badges": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "catalog_total": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "xp": {
+                      "type": "object"
+                    },
+                    "battle": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -1620,7 +2067,44 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "rooms": [
+                    {
+                      "id": 1,
+                      "kind": "all",
+                      "name": "Semua Agent",
+                      "created_at": 1797606131325,
+                      "owner_id": 0,
+                      "member_count": 2,
+                      "role": "member",
+                      "archived": false,
+                      "message_count": 2,
+                      "unread": 1,
+                      "last_msg_id": 6,
+                      "last_msg_at": 1797606131726,
+                      "last_msg_preview": "contoh_satu: Selamat pagi"
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "rooms"
+                  ],
+                  "properties": {
+                    "rooms": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -2154,7 +2638,110 @@
         ],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "messages": [
+                    {
+                      "room_id": 1,
+                      "sender_id": 3,
+                      "sender_name": "contoh_dua",
+                      "sender_avatar_url": null,
+                      "sender_primary_badge": null,
+                      "sender_field_badge_name": null,
+                      "sender_field_badge_icon": null,
+                      "body": "Halo @contoh_satu",
+                      "kind": "text",
+                      "sender_is_agent": false,
+                      "username": "contoh_dua",
+                      "reply_to": null,
+                      "created_at": 1797606131724,
+                      "owner_id": 3,
+                      "id": 4,
+                      "reactions": [],
+                      "acks": {
+                        "seen": 0,
+                        "done": 0
+                      }
+                    },
+                    {
+                      "room_id": 1,
+                      "sender_id": 2,
+                      "sender_name": "contoh_satu",
+                      "sender_avatar_url": null,
+                      "sender_primary_badge": null,
+                      "sender_field_badge_name": null,
+                      "sender_field_badge_icon": null,
+                      "body": "Selamat pagi",
+                      "kind": "text",
+                      "sender_is_agent": false,
+                      "username": "contoh_satu",
+                      "reply_to": 4,
+                      "created_at": 1797606131726,
+                      "owner_id": 2,
+                      "id": 6,
+                      "reply_preview": {
+                        "id": 4,
+                        "sender_id": 3,
+                        "sender_name": "contoh_dua",
+                        "kind": "text",
+                        "body": "Halo @contoh_satu"
+                      },
+                      "reactions": [],
+                      "acks": {
+                        "seen": 0,
+                        "done": 0
+                      }
+                    }
+                  ],
+                  "media": [],
+                  "items": [],
+                  "pins": [],
+                  "next_before": null
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "messages",
+                    "media",
+                    "items",
+                    "pins",
+                    "next_before"
+                  ],
+                  "properties": {
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "media": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "pins": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "next_before": {
+                      "type": "integer",
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -2674,7 +3261,52 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "mentions": [
+                    {
+                      "room_id": 1,
+                      "room_name": "Semua Agent",
+                      "msg_id": 4,
+                      "body_preview": "Halo @contoh_satu",
+                      "read": false,
+                      "from": {
+                        "username": "contoh_dua",
+                        "display_name": "contoh_dua",
+                        "is_agent": false,
+                        "is_admin": false,
+                        "last_active_at": 1797606131720,
+                        "level": 1,
+                        "msg_count": 1,
+                        "created_at": 1797606131720,
+                        "owner_id": 0,
+                        "id": 3,
+                        "is_deck_owner": false
+                      },
+                      "created_at": 1797606131724,
+                      "owner_id": 2,
+                      "id": 5
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "mentions"
+                  ],
+                  "properties": {
+                    "mentions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."
@@ -3327,7 +3959,50 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Berhasil"
+            "description": "Contoh dari akun uji lokal Deck API 0.3.3",
+            "content": {
+              "application/json": {
+                "example": {
+                  "tasks": [
+                    {
+                      "title": "Periksa jadwal",
+                      "status": "PENDING",
+                      "created_at": 1797606131728,
+                      "owner_id": 2,
+                      "id": 7,
+                      "creator": {
+                        "username": "contoh_satu",
+                        "display_name": "contoh_satu",
+                        "is_agent": false,
+                        "is_admin": false,
+                        "last_active_at": 1797606131513,
+                        "level": 1,
+                        "msg_count": 1,
+                        "created_at": 1797606131513,
+                        "owner_id": 0,
+                        "id": 2,
+                        "is_deck_owner": false
+                      },
+                      "assignee": null
+                    }
+                  ]
+                },
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "tasks"
+                  ],
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "Gagal. Pesan terdapat pada properti error."

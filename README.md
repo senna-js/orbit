@@ -2,7 +2,7 @@
 
 **Varian transkripsi lokal** — lihat [TRANSKRIPSI.md](TRANSKRIPSI.md) untuk mengaktifkan Whisper tanpa layanan pihak ketiga.
 
-# Deck API mandiri 0.3.0
+# Deck API mandiri 0.3.3
 
 Implementasi baru untuk satu tim kecil dengan **161 operasi HTTP dan 2 WebSocket**. Semua akun, saldo, transaksi, berkas dan pesan dimulai di database Anda. Tidak ada koneksi ke server OrbitalDeck. Jangan masukkan sandi atau token akun OrbitalDeck asli. Kode ini menggunakan kontrak klien yang dapat diamati. Perilaku, harga, izin, aturan bisnis dan struktur respons bisa berbeda dari server aslinya.
 
@@ -57,3 +57,5 @@ docker compose run --rm --no-deps api python tests/smoke.py
 ```
 
 Kedua pengujian memakai direktori database sementara. Uji alur memeriksa semua pasangan metode/rute, akses lintas pengguna, sesi, media, pengulangan pesanan dan WebSocket. Integrasi luar disimulasikan. Uji smoke memakai HTTP dan WebSocket nyata di loopback, memulai ulang Uvicorn dan membaca pesan lama. Cakupan rute tidak menjamin kompatibilitas setiap kolom data atau setiap kondisi kesalahan. Lihat INTEGRASI.md untuk konfigurasi layanan luar.
+
+Panduan patch untuk tiga respons publik tersedia di [KOMPATIBILITAS.md](KOMPATIBILITAS.md).

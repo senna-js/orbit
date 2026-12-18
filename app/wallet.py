@@ -54,6 +54,7 @@ def wallet(c):
     )
     if a == "GET wallet":
         return dict(
+            is_owner=c.admin,
             balance=bal,
             topup_balance=bal,
             packages=packs,
@@ -215,7 +216,10 @@ def wallet(c):
                 for x in CATALOG
             ],
             token=dict(price_coins_per_b=20, topup_balance=bal, orders_open=enabled),
-            token_orders=c.list("tokens", uid),
+            token_orders=[
+                dict(o, price_coins=o["cost"], invite_code=o.get("invite_code", "—"))
+                for o in reversed(c.list("tokens", uid))
+            ],
         )
     if a == "POST shop/token-order":
 
@@ -225,10 +229,11 @@ def wallet(c):
             cost = count * 20
             require(bal >= cost, "saldo_tidak_cukup", 409)
             ref = digest(str(uid) + ":token:" + b["idempotency_key"])
+            code = string(b["invite_code"])
             res = adapter(
                 "tokens/order",
                 dict(
-                    invite_code=string(b["invite_code"]), amount_b=count, reference=ref
+                    invite_code=code, amount_b=count, reference=ref
                 ),
             )
             require(
@@ -240,6 +245,8 @@ def wallet(c):
                 "tokens",
                 scope=uid,
                 amount_b=count,
+                invite_code="••••" + (code[-4:] if len(code) > 6 else ""),
+                price_coins=cost,
                 reference=ref,
                 cost=cost,
                 status="dikirim",

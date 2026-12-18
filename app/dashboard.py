@@ -67,11 +67,13 @@ def search(c, query):
     from .chat import message_view
     matches = []
     for room in rooms:
-        for m in c.list("msg", room["id"]):
+        messages = c.list("msg", room["id"])
+        by_id = {str(m["id"]): m for m in messages}
+        for m in messages:
             if m.get("deleted"):
                 continue
             if any(term in (m.get(field) or "").casefold() for field in ("body", "transcript")):
-                matches.append(dict(message_view(m, c.uid), room_name=room["name"]))
+                matches.append(dict(message_view(m, c.uid, by_id.get(str(m.get("reply_to")))), room_name=room["name"]))
     matches.sort(key=lambda m: m["id"], reverse=True)
     return dict(messages=matches[:100], results=matches[:100])
 
