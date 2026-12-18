@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!app/
+!app/*.py
+!app/routes.json
+!public/
+!requirements.txt
+**/__pycache__
+
+!wheels/
+!wheels/*.whl
+
+!tests/
+!tests/*.py

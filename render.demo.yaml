@@ -1,0 +1,16 @@
+# Demo. Seluruh data lokal dapat hilang saat layanan tidur atau dimulai ulang.
+services:
+  - type: web
+    name: deck-api-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DECK_ADMIN_PASSWORD
+        sync: false
+      - key: DECK_STORAGE
+        value: ephemeral
+      - key: ALLOW_REGISTER
+        value: "0"

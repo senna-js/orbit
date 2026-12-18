@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      WHISPER_MODEL_PATH: /models/base.bin
+      OMP_NUM_THREADS: 2
+    volumes:
+      - ./models:/models:ro

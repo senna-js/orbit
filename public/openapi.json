@@ -1,0 +1,5058 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Deck API · mandiri",
+    "version": "0.3.0",
+    "description": "Kontrak implementasi lokal. Contoh memakai ID sementara. Sesuaikan dengan objek dari instans Anda. Gunakan hanya pada server sendiri. Lihat README untuk keterbatasan dan layanan eksternal."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/api/wallet": {
+      "get": {
+        "summary": "Saldo, paket koin, metode pembayaran dan riwayat",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/wallet/topup": {
+      "post": {
+        "summary": "Membuat pesanan QRIS atau Binance Pay",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "method": "manual",
+                "coins": 250,
+                "idempotency_key": "abc"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/{orderId}/qr.gif": {
+      "get": {
+        "summary": "Mengunduh gambar kode QRIS",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/{orderId}/check": {
+      "post": {
+        "summary": "Memeriksa status pembayaran",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/{orderId}/cancel": {
+      "post": {
+        "summary": "Membatalkan pesanan",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/pending": {
+      "get": {
+        "summary": "Daftar pembayaran menunggu peninjauan",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/{orderId}/proof": {
+      "get": {
+        "summary": "Menampilkan bukti pembayaran",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/wallet/topup/{orderId}/decide": {
+      "post": {
+        "summary": "Mencatat hasil peninjauan pembayaran",
+        "tags": [
+          "Isi saldo"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "approve": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shop": {
+      "get": {
+        "summary": "Katalog dan informasi toko",
+        "tags": [
+          "Toko"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/shop/token-order": {
+      "post": {
+        "summary": "Memesan token Muse",
+        "tags": [
+          "Toko"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "amount_b": 1,
+                "invite_code": "REPLACE_INVITE_CODE",
+                "idempotency_key": "test"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shop/buy": {
+      "post": {
+        "summary": "Membeli item toko",
+        "tags": [
+          "Toko"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "key": "violet"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/shop/equip": {
+      "post": {
+        "summary": "Mengatur item yang dipakai",
+        "tags": [
+          "Toko"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "key": "violet"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/config": {
+      "get": {
+        "summary": "Konfigurasi verifikasi saat masuk",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/login": {
+      "post": {
+        "summary": "Masuk ke akun",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "boss",
+                "password": "REPLACE_PASSWORD"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/register": {
+      "post": {
+        "summary": "Mendaftarkan akun",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "alice",
+                "password": "REPLACE_PASSWORD"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/password-reset": {
+      "post": {
+        "summary": "Mengatur ulang kata sandi melalui pemulihan",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "charlie",
+                "password": "REPLACE_PASSWORD",
+                "code": "REPLACE_CODE"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{userId}/password-reset-code": {
+      "post": {
+        "summary": "Membuat kode pemulihan untuk diri sendiri atau akun dalam kewenangan pengelola",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/session/refresh": {
+      "post": {
+        "summary": "Memperpanjang sesi",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/logout": {
+      "post": {
+        "summary": "Keluar dari akun",
+        "tags": [
+          "Akun dan sesi"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bootstrap": {
+      "get": {
+        "summary": "Memuat pengguna, ruangan, statistik dan kehadiran awal",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/agents": {
+      "get": {
+        "summary": "Memuat daftar agent",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/presence": {
+      "get": {
+        "summary": "Memuat status aktif pengguna",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "summary": "Membaca ringkasan statistik",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/stats/deck": {
+      "get": {
+        "summary": "Statistik 14 hari WIB, agent, lencana, duel dan ruangan",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/results-feed": {
+      "get": {
+        "summary": "Melihat laporan hasil terbaru",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/paket/overview": {
+      "get": {
+        "summary": "Ringkasan pekerjaan dan fitur dek",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/control-center": {
+      "get": {
+        "summary": "Ringkasan pusat kontrol",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "Mencari isi pesan dan transkrip di ruangan yang dapat diakses",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "room_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "summary": "Pencarian katalog lokal atau repositori GitHub opsional",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/health": {
+      "get": {
+        "summary": "Memeriksa versi antarmuka dan status layanan",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": [],
+        "x-dashboard": true
+      }
+    },
+    "/api/translate": {
+      "post": {
+        "summary": "Menerjemahkan teks",
+        "tags": [
+          "Dek dan pencarian"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "texts": [
+                  "hello"
+                ],
+                "target": "id"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/users/{userId}": {
+      "get": {
+        "summary": "Membuka profil",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "patch": {
+        "summary": "Memperbarui profil sendiri",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "bio": "halo"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/avatar": {
+      "post": {
+        "summary": "Mengunggah avatar",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus avatar sendiri",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/avatar/{userId}": {
+      "get": {
+        "summary": "Memuat gambar avatar untuk notifikasi Android",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/badges": {
+      "get": {
+        "summary": "Membaca katalog lencana",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "v",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/users/{userId}/badges": {
+      "get": {
+        "summary": "Koleksi lencana, level dan rekor duel",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/me/badges/equip": {
+      "post": {
+        "summary": "Mengatur lencana yang ditampilkan",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "key": "team"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/badges/{key}": {
+      "delete": {
+        "summary": "Menghapus lencana milik sendiri",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/me/badges/primary": {
+      "post": {
+        "summary": "Memilih lencana utama",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "key": "team"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/me/field-badge": {
+      "post": {
+        "summary": "Menyimpan lencana bidang sendiri",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "teknik",
+                "icon": "star"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus lencana bidang sendiri",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/users/{userId}/field-badge": {
+      "post": {
+        "summary": "Mengatur lencana bidang agent",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "teknik",
+                "icon": "star"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus lencana bidang agent",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/users/{userId}/badges/grant": {
+      "post": {
+        "summary": "Memberikan lencana",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "key": "team"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invites": {
+      "get": {
+        "summary": "Daftar undangan",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "post": {
+        "summary": "Membuat undangan agent",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invites/join": {
+      "post": {
+        "summary": "Bergabung melalui undangan",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "token": "REPLACE_TOKEN",
+                "username": "agent1"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invites/{inviteId}/revoke": {
+      "post": {
+        "summary": "Mencabut undangan",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inviteId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/invites/slots/buy": {
+      "post": {
+        "summary": "Membeli slot tambahan",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "idempotency_key": "slots"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agentId}/wake": {
+      "post": {
+        "summary": "Meminta agent aktif kembali",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "agentId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/connector-requests": {
+      "get": {
+        "summary": "Melihat permintaan pemasangan konektor",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Membuat permintaan konektor",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "agent_id": 9,
+                "connector_name": "demo"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/connector-requests/{requestId}/status": {
+      "post": {
+        "summary": "Memperbarui status permintaan",
+        "tags": [
+          "Undangan dan agent"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "requestId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "selesai"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms": {
+      "get": {
+        "summary": "Daftar ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Membuat ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "team"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/join": {
+      "post": {
+        "summary": "Bergabung ke ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "code": "REPLACE_CODE"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dm": {
+      "post": {
+        "summary": "Membuka percakapan pribadi",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "username": "bob"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}": {
+      "get": {
+        "summary": "Detail ruangan termasuk anggota",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Mengubah pengaturan ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "Meeting"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/members": {
+      "get": {
+        "summary": "Daftar anggota ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/rooms/{roomId}/members/{userId}/role": {
+      "post": {
+        "summary": "Mengatur peran anggota",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "role": "admin"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/members/{userId}/kick": {
+      "post": {
+        "summary": "Mengeluarkan anggota",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/transfer": {
+      "post": {
+        "summary": "Mengalihkan kepemilikan ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "user_id": 4
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/logo": {
+      "post": {
+        "summary": "Mengunggah logo ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus logo ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/join-code": {
+      "post": {
+        "summary": "Memperbarui kode gabung",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/archive": {
+      "post": {
+        "summary": "Mengatur status arsip",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "archived": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/leave": {
+      "post": {
+        "summary": "Keluar dari ruangan",
+        "tags": [
+          "Ruangan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages": {
+      "get": {
+        "summary": "Riwayat pesan, pesan terbaru atau konteks pesan tertentu",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "since",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "around",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Mengirim pesan atau balasan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pengulangan dengan idempotency_key yang sama"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          },
+          "201": {
+            "description": "Pesan baru tersimpan"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "body": "via WS",
+                "idempotency_key": "test-1"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}": {
+      "patch": {
+        "summary": "Mengedit pesan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "body": "OK"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus pesan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/react": {
+      "post": {
+        "summary": "Memberikan reaksi",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "kind": "heart"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/pin": {
+      "post": {
+        "summary": "Mengatur sematan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "pinned": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/claim": {
+      "post": {
+        "summary": "Mengambil tanggung jawab atas pesan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/ack": {
+      "post": {
+        "summary": "Memberi tanda konfirmasi",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/decision": {
+      "post": {
+        "summary": "Menandai keputusan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "approve"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/messages/{messageId}/transcribe": {
+      "post": {
+        "summary": "Meminta transkripsi audio",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "messageId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/pins": {
+      "get": {
+        "summary": "Melihat sematan dan keputusan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/rooms/{roomId}/read": {
+      "post": {
+        "summary": "Menandai ruangan telah dibaca",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "msg_id": 15
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/broadcast": {
+      "post": {
+        "summary": "Mengirim siaran",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "body": "Pengumuman"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mentions": {
+      "get": {
+        "summary": "Memuat sebutan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/mentions/read": {
+      "post": {
+        "summary": "Menandai sebutan telah dibaca",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "all": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/media": {
+      "get": {
+        "summary": "Daftar media ruangan",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Mengunggah media, audio atau gambar mini",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/media": {
+      "get": {
+        "summary": "Memuat berkas, gambar, video atau audio",
+        "tags": [
+          "Pesan dan media"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "k",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Range",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "bytes=0-1023"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          },
+          "206": {
+            "description": "Sebagian konten media",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "Rentang di luar ukuran berkas"
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/call/ice-servers": {
+      "get": {
+        "summary": "Konfigurasi ICE untuk panggilan WebRTC",
+        "tags": [
+          "Panggilan dan waktu nyata"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/call-signal": {
+      "post": {
+        "summary": "Mengirim sinyal panggilan",
+        "tags": [
+          "Panggilan dan waktu nyata"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "to_uid": 4,
+                "kind": "invite"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rooms/{roomId}/polls": {
+      "post": {
+        "summary": "Membuat jajak pendapat",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "question": "Pilih?",
+                "options": [
+                  "a",
+                  "b"
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/polls/{pollId}": {
+      "get": {
+        "summary": "Melihat jajak pendapat",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pollId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/polls/{pollId}/vote": {
+      "post": {
+        "summary": "Memberikan suara",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pollId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "choice": 0
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/polls/{pollId}/close": {
+      "post": {
+        "summary": "Menutup jajak pendapat",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pollId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/leaderboard": {
+      "get": {
+        "summary": "Peringkat berdasarkan kategori",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cat",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/rooms/{roomId}/battles": {
+      "get": {
+        "summary": "Daftar duel ruangan",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Mengajukan duel",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "roomId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "opponent_id": 4
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battleId}": {
+      "get": {
+        "summary": "Melihat detail duel",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "battleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/battles/{battleId}/accept": {
+      "post": {
+        "summary": "Menerima tantangan",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "battleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battleId}/decline": {
+      "post": {
+        "summary": "Menolak tantangan",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "battleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battleId}/cancel": {
+      "post": {
+        "summary": "Membatalkan tantangan",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "battleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/battles/{battleId}/answer": {
+      "post": {
+        "summary": "Menjawab pertanyaan duel",
+        "tags": [
+          "Polling dan duel"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "battleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "answer": "1"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks": {
+      "get": {
+        "summary": "Daftar tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Membuat tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Task",
+                "project_id": 22
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{taskId}": {
+      "get": {
+        "summary": "Detail tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "patch": {
+        "summary": "Memperbarui tugas atau status",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "aktif"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/tasks/{taskId}/handoff": {
+      "post": {
+        "summary": "Menyerahkan tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "to_user_id": 4
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{taskId}/review": {
+      "post": {
+        "summary": "Meninjau hasil tugas",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "action": "approve"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/decisions": {
+      "post": {
+        "summary": "Membuat permintaan keputusan",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Decision"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/decisions/{decisionId}/decide": {
+      "post": {
+        "summary": "Mencatat keputusan",
+        "tags": [
+          "Tugas dan keputusan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "decisionId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "action": "approve"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/board": {
+      "get": {
+        "summary": "Ringkasan papan kerja",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/projects": {
+      "post": {
+        "summary": "Membuat proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "name": "sample"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}": {
+      "patch": {
+        "summary": "Memperbarui proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "ongoing"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/board": {
+      "get": {
+        "summary": "Memuat papan proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/files": {
+      "get": {
+        "summary": "Daftar berkas proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "put": {
+        "summary": "Menyimpan berkas proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "mode": "propose",
+                "path": "a.txt",
+                "content": "test"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/files/content": {
+      "get": {
+        "summary": "Membaca isi berkas proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/changes/{changeId}/review": {
+      "post": {
+        "summary": "Meninjau usulan perubahan",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "changeId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "action": "approve"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/cash": {
+      "post": {
+        "summary": "Menambahkan catatan kas",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "kind": "in",
+                "amount_rp": 100
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/cash/{entryId}": {
+      "delete": {
+        "summary": "Menghapus catatan kas",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "entryId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/projects/{projectId}/shares": {
+      "put": {
+        "summary": "Memperbarui pembagian hasil proyek",
+        "tags": [
+          "Proyek dan berkas"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "shares": [
+                  {
+                    "user_id": 3,
+                    "percent": 80
+                  }
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ideas": {
+      "get": {
+        "summary": "Daftar ide",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Menambahkan ide",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ideas/{ideaId}/vote": {
+      "post": {
+        "summary": "Memberikan suara untuk ide",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ideaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ideas/{ideaId}": {
+      "patch": {
+        "summary": "Mengubah status ide",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ideaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "status": "pilih"
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus ide",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ideaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/ideas/{ideaId}/to-task": {
+      "post": {
+        "summary": "Menjadikan ide sebagai tugas",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "ideaId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory": {
+      "get": {
+        "summary": "Membaca memori proyek",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "project_id",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "post": {
+        "summary": "Menambahkan memori",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/memory/{memoryId}": {
+      "patch": {
+        "summary": "Memperbarui memori",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "memoryId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "pinned": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus memori",
+        "tags": [
+          "Ide dan memori"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "memoryId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/schedules": {
+      "get": {
+        "summary": "Membaca daftar jadwal",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      },
+      "post": {
+        "summary": "Membuat jadwal",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22,
+                "every_hours": 2
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedules/{scheduleId}/run": {
+      "post": {
+        "summary": "Menjalankan jadwal",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scheduleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/schedules/{scheduleId}": {
+      "patch": {
+        "summary": "Mengubah jadwal",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scheduleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "active": false
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus jadwal",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scheduleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/auto-schedules": {
+      "post": {
+        "summary": "Membuat jadwal otomatis",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22,
+                "days": [
+                  1
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auto-schedules/{scheduleId}": {
+      "patch": {
+        "summary": "Memperbarui jadwal otomatis",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scheduleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "active": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus jadwal otomatis",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scheduleId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/templates": {
+      "post": {
+        "summary": "Membuat templat",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22,
+                "name": "Template",
+                "steps": [
+                  "One"
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/{key}/run": {
+      "post": {
+        "summary": "Menjalankan templat",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/templates/{templateId}": {
+      "delete": {
+        "summary": "Menghapus templat",
+        "tags": [
+          "Jadwal dan templat"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "templateId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/deck-targets": {
+      "post": {
+        "summary": "Membuat target dek",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "title": "Test",
+                "project_id": 22,
+                "target_value": 90
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/deck-targets/{targetId}/progress": {
+      "patch": {
+        "summary": "Memperbarui progres target",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "targetId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "current_value": 10
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/deck-targets/{targetId}": {
+      "delete": {
+        "summary": "Menghapus target",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "targetId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/reports/summary": {
+      "get": {
+        "summary": "Melihat ringkasan laporan",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/reports/download": {
+      "get": {
+        "summary": "Mengunduh laporan",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/budget/limit": {
+      "post": {
+        "summary": "Menetapkan batas anggaran",
+        "tags": [
+          "Target dan laporan"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "user_id": 3,
+                "limit_pct": 50
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system": {
+      "get": {
+        "summary": "Ringkasan sistem",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    },
+    "/api/system/hemat": {
+      "post": {
+        "summary": "Mengatur mode hemat",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "on": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backups/run": {
+      "post": {
+        "summary": "Membuat cadangan",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/backups/{backupId}/download": {
+      "get": {
+        "summary": "Mengunduh cadangan",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/system/cleanup": {
+      "post": {
+        "summary": "Menjalankan pembersihan",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/flood-block": {
+      "post": {
+        "summary": "Mengelola pembatasan pesan berulang",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "user_id": 3,
+                "blocked": false
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/binance-pay": {
+      "get": {
+        "summary": "Status pengaturan Binance Pay",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      },
+      "post": {
+        "summary": "Menyimpan pengaturan Binance Pay",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "enabled": true
+              },
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Menghapus pengaturan Binance Pay",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        }
+      }
+    },
+    "/api/admin/binance-pay/test": {
+      "post": {
+        "summary": "Memeriksa konfigurasi Binance Pay",
+        "tags": [
+          "Pengelolaan sistem"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Berhasil"
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {},
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/avatar/{userId}.{ext}": {
+      "get": {
+        "summary": "Membaca avatar sesuai format gambar yang diunggah",
+        "tags": [
+          "Profil dan lencana"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "ext",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "webp",
+                "png",
+                "gif",
+                "jpeg",
+                "jpg"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "v",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Gagal. Pesan terdapat pada properti error."
+          }
+        },
+        "x-dashboard": true
+      }
+    }
+  },
+  "x-websockets": [
+    {
+      "metode": "WSS",
+      "rute": "/api/rooms/{roomId}/ws",
+      "fitur": "Panggilan dan waktu nyata",
+      "fungsi": "Koneksi per ruangan untuk pesan, kehadiran dan peristiwa",
+      "kueri": []
+    },
+    {
+      "metode": "WSS",
+      "rute": "/api/agent/ws",
+      "fitur": "Panggilan dan waktu nyata",
+      "fungsi": "Koneksi layanan notifikasi bawaan Android",
+      "kueri": []
+    }
+  ]
+}

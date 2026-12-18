@@ -1,0 +1,18 @@
+# Render Free untuk API, database PostgreSQL eksternal.
+services:
+  - type: web
+    name: deck-api-pg
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DECK_ADMIN_PASSWORD
+        sync: false
+      - key: DECK_STORAGE
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOW_REGISTER
+        value: "0"

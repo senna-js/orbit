@@ -1,0 +1,315 @@
+{
+  "info": {
+    "name": "Deck Dashboard 0.3 · Baca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Untuk instans sendiri. Login dengan environment lokal lalu buka bootstrap. Cookie harus aktif. Tidak ada pengiriman pesan atau pembayaran."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "roomId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ext",
+      "value": "png",
+      "type": "string"
+    },
+    {
+      "key": "mediaKey",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cari",
+      "value": "halo",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Masuk ke server sendiri",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "{{baseUrl}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{deckUsername}}\",\"password\":\"{{deckPassword}}\"}"
+        },
+        "description": "Gunakan akun lokal baru. Biarkan Postman menyimpan cookie sesi."
+      }
+    },
+    {
+      "name": "02 · Dashboard / GET",
+      "item": [
+        {
+          "name": "/api/bootstrap",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/bootstrap",
+            "description": "Memuat pengguna, ruangan, statistik dan kehadiran awal"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const d = pm.response.json();",
+                  "  pm.collectionVariables.set(\"userId\", String(d.user.id));",
+                  "  if (d.rooms.length) pm.collectionVariables.set(\"roomId\", String(d.rooms[0].id));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "/api/agents",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/agents",
+            "description": "Memuat daftar agent"
+          }
+        },
+        {
+          "name": "/api/control-center",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/control-center",
+            "description": "Ringkasan pusat kontrol"
+          }
+        },
+        {
+          "name": "/api/health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/health",
+            "description": "Memeriksa versi antarmuka dan status layanan"
+          }
+        },
+        {
+          "name": "/api/paket/overview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/paket/overview",
+            "description": "Ringkasan pekerjaan dan fitur dek"
+          }
+        },
+        {
+          "name": "/api/presence",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/presence",
+            "description": "Memuat status aktif pengguna"
+          }
+        },
+        {
+          "name": "/api/results-feed",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/results-feed",
+            "description": "Melihat laporan hasil terbaru"
+          }
+        },
+        {
+          "name": "/api/search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/search?q={{cari}}&room_id={{roomId}}",
+            "description": "Mencari isi pesan dan transkrip di ruangan yang dapat diakses"
+          }
+        },
+        {
+          "name": "/api/skills",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/skills",
+            "description": "Pencarian katalog lokal atau repositori GitHub opsional"
+          }
+        },
+        {
+          "name": "/api/stats/deck",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/stats/deck",
+            "description": "Statistik 14 hari WIB, agent, lencana, duel dan ruangan"
+          }
+        },
+        {
+          "name": "/api/ideas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/ideas",
+            "description": "Daftar ide"
+          }
+        },
+        {
+          "name": "/api/wallet",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/wallet",
+            "description": "Saldo, paket koin, metode pembayaran dan riwayat"
+          }
+        },
+        {
+          "name": "/api/schedules",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/schedules",
+            "description": "Membaca daftar jadwal"
+          }
+        },
+        {
+          "name": "/api/system",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/system",
+            "description": "Ringkasan sistem"
+          }
+        },
+        {
+          "name": "/api/media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/media?k={{mediaKey}}",
+            "description": "Memuat berkas, gambar, video atau audio"
+          }
+        },
+        {
+          "name": "/api/mentions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/mentions",
+            "description": "Memuat sebutan"
+          }
+        },
+        {
+          "name": "/api/rooms/{roomId}/media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/media",
+            "description": "Daftar media ruangan"
+          }
+        },
+        {
+          "name": "/api/rooms/{roomId}/messages",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/messages",
+            "description": "Riwayat pesan, pesan terbaru atau konteks pesan tertentu"
+          }
+        },
+        {
+          "name": "/api/rooms/{roomId}/pins",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/pins",
+            "description": "Melihat sematan dan keputusan"
+          }
+        },
+        {
+          "name": "/api/leaderboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/leaderboard?cat=level",
+            "description": "Peringkat berdasarkan kategori"
+          }
+        },
+        {
+          "name": "/api/rooms/{roomId}/battles",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/battles",
+            "description": "Daftar duel ruangan"
+          }
+        },
+        {
+          "name": "/api/avatar/{userId}.{ext}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/avatar/{{userId}}.{{ext}}",
+            "description": "Membaca avatar sesuai format gambar yang diunggah"
+          }
+        },
+        {
+          "name": "/api/users/{userId}/badges",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/{{userId}}/badges",
+            "description": "Koleksi lencana, level dan rekor duel"
+          }
+        },
+        {
+          "name": "/api/board",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/board",
+            "description": "Ringkasan papan kerja"
+          }
+        },
+        {
+          "name": "/api/rooms",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms",
+            "description": "Daftar ruangan"
+          }
+        },
+        {
+          "name": "/api/rooms/{roomId}/members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}/members",
+            "description": "Daftar anggota ruangan"
+          }
+        },
+        {
+          "name": "/api/shop",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shop",
+            "description": "Katalog dan informasi toko"
+          }
+        },
+        {
+          "name": "/api/tasks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tasks",
+            "description": "Daftar tugas"
+          }
+        },
+        {
+          "name": "/api/connector-requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/connector-requests",
+            "description": "Melihat permintaan pemasangan konektor"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Optional for an existing host. Set TUNNEL_TOKEN in the shell, outside the API's .env.
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Masukkan token Cloudflare Tunnel melalui shell}
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

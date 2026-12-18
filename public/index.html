@@ -1,0 +1,21 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck API • Referensi</title><style>
+body{font:16px/1.55 system-ui;background:#0a100f;color:#ebf8f3;max-width:950px;margin:5vh auto;padding:0 5%;}small,b{color:#65e3c1}h1{font-size:2.4em;margin:6px 0}input,select{color:inherit;background:#142421;border:1px solid #35574d;border-radius:12px;font:inherit;padding:.68em;max-width:100%;box-sizing:border-box}input{flex:1;min-width:180px}header{position:sticky;top:0;padding:16px 0;background:#0a100f}section{display:flex;gap:8px;flex-wrap:wrap}article{padding:16px 0;border-top:1px solid #28443c;overflow-wrap:anywhere}code{font-size:1.1em}b{display:inline-block;min-width:7ch}p{margin:4px 0;color:#abc2b9}
+</style>
+<small>DECK &nbsp; / &nbsp; API</small><h1>Referensi layanan</h1>
+<p>Gunakan alamat server ini sebagai alamat dasar. Hak akses mengikuti akun. Sebagian fitur memerlukan penyedia eksternal.</p>
+<a href="/openapi.json" style="color:#65e3c1" download>Unduh OpenAPI JSON</a><header><section><input aria-label="Cari" id="search" type="search" placeholder="Cari rute atau fungsi"><select aria-label="Fitur" id="group"><option value="">Semua fitur</option><option value="dashboard-only">Dashboard · 32 operasi</option></select></section><p id="total"></p></header>
+<main></main><script>
+const search=document.querySelector("input"), group=document.querySelector("select"), main=document.querySelector("main");
+fetch("/api/catalog").then(r=>r.json()).then(items=>{
+for(let f of new Set(items.map(i=>i.fitur)))group.add(new Option(f,f));
+function draw(){
+main.replaceChildren();
+for(let i of items.filter(i=>(!group.value||group.value===i.fitur||(group.value==="dashboard-only"&&i.dashboard))&&JSON.stringify(i).toLowerCase().includes(search.value.toLowerCase()))){
+let row=document.createElement("article");
+for(let [tag,text] of [["b",i.metode],["code",i.rute],["p",i.fungsi],["small",(i.dashboard?"Dashboard · ":"")+i.fitur+(i.kueri.length?" · "+i.kueri.join(", "):"")]]){
+let node=document.createElement(tag);node.textContent=text;row.append(node)}main.append(row)}
+document.querySelector("#total").textContent=main.childElementCount+" operasi"}
+search.oninput=group.onchange=draw;draw()
+})
+</script></html>
